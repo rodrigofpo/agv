@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-readonly AGV_VERSION="0.1.0"
+readonly AGV_VERSION="0.2.0"
 
 SOURCE="${BASH_SOURCE[0]}"
 while [[ -h "${SOURCE}" ]]; do
@@ -12,6 +12,8 @@ AGV_HOME="$(cd -P "$(dirname "${SOURCE}")" >/dev/null 2>&1 && pwd)"
 
 # shellcheck source=lib/common.sh
 source "${AGV_HOME}/lib/common.sh"
+# shellcheck source=lib/packaging.sh
+source "${AGV_HOME}/lib/packaging.sh"
 
 for plugin_file in "${AGV_HOME}"/plugins/*.sh; do
     [[ -f "${plugin_file}" ]] || continue
